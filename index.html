@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Presente de Natal 🎄 • Primos</title>
+
+  <!-- Google Fonts: Montserrat (títulos) e Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1B34',
+            graphite: '#1F2937',
+            ice: '#F8FAFC',
+            sunset: '#E85D2A',
+            ocean: '#0EA5E9',
+            gold: '#F59E0B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #CBD5E1;
+      color: #1F2937;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Montserrat', sans-serif; }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #F8FAFC;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(11, 27, 52, 0.3);
+    }
+
+    .glass-header {
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* Apple Wallet Boarding Pass Notches */
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed rgba(255, 255, 255, 0.22);
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #F8FAFC;
+    }
+    .ticket-divider::before { left: -28px; }
+    .ticket-divider::after { right: -28px; }
+
+    /* Animations */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .star { animation: twinkle var(--dur, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+    }
+    .snowflake { animation: snowfall var(--dur, 7s) linear infinite; animation-delay: var(--delay, 0s); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    @keyframes planeTakeoff {
+      0% { transform: translate(-120px, 85px) rotate(-8deg) scale(0.75); opacity: 0; }
+      25% { opacity: 1; }
+      70% { transform: translate(8px, -14px) rotate(-14deg) scale(1.06); opacity: 1; }
+      100% { transform: translate(0, -6px) rotate(-10deg) scale(1); opacity: 1; }
+    }
+    .plane-takeoff { animation: planeTakeoff 2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confettiFall var(--dur, 3.2s) ease-out forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide-up { animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(120%); }
+      100% { transform: translateX(-140%); }
+    }
+    .cloud-drift { animation: cloudDrift var(--dur, 8s) linear infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TELA 1: IDENTIFICAÇÃO ANTI-SPOILER ==================== -->
+  <section id="screen-identify" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 overflow-y-auto" style="background: linear-gradient(180deg, #050E1E 0%, #0B1B34 65%, #162B47 100%);">
+    <div id="identify-stars" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="relative z-10 w-full max-w-sm mx-auto text-center space-y-6 fade-slide-up">
+      <div class="space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-white/10 border border-amber-400/30 backdrop-blur-md flex items-center justify-center text-3xl shadow-xl">
+          🎄
+        </div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300">Natal 2026 • Família</p>
+        <h1 class="font-display font-black text-2xl text-white">Presente de Natal • Primos</h1>
+        <p class="text-slate-300 text-xs">Toque no seu nome para abrir sua surpresa</p>
+      </div>
+
+      <div id="identify-grid" class="grid grid-cols-2 gap-3"></div>
+
+      <p class="text-[11px] text-slate-400 pt-2">Acesso exclusivo protegido por código da família</p>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 2: PIN DE 6 DÍGITOS (FAMÍLIA OU ORGANIZADOR) ==================== -->
+  <section id="screen-pin" class="fixed inset-0 z-[55] hidden flex flex-col items-center justify-center p-6" style="background: linear-gradient(180deg, #050E1E 0%, #0B1B34 75%, #162B47 100%);">
+    <div class="w-full max-w-xs mx-auto text-center space-y-6 fade-slide-up">
+      <div class="space-y-2">
+        <div id="pin-avatar" class="w-14 h-14 mx-auto rounded-2xl text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg"></div>
+        <h2 id="pin-title" class="font-display font-extrabold text-xl text-white">Digite o código</h2>
+        <p id="pin-subtitle" class="text-xs text-slate-300">Insira os 6 dígitos da família</p>
+      </div>
+
+      <!-- 6 Bolinhas -->
+      <div id="pin-dots" class="flex items-center justify-center gap-3 py-2">
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 transition-all"></div>
+      </div>
+
+      <p id="pin-error" class="text-xs text-rose-400 font-semibold h-4"></p>
+
+      <!-- Teclado iOS -->
+      <div class="grid grid-cols-3 gap-3.5 max-w-[260px] mx-auto">
+        <button data-key="1" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">1</button>
+        <button data-key="2" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">2</button>
+        <button data-key="3" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">3</button>
+        <button data-key="4" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">4</button>
+        <button data-key="5" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">5</button>
+        <button data-key="6" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">6</button>
+        <button data-key="7" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">7</button>
+        <button data-key="8" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">8</button>
+        <button data-key="9" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">9</button>
+        <button id="btn-pin-back" class="h-16 rounded-full text-slate-300 hover:text-white text-xs font-semibold transition">Voltar</button>
+        <button data-key="0" class="pin-key h-16 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white font-display font-bold text-2xl transition">0</button>
+        <button id="btn-pin-del" class="h-16 rounded-full bg-white/5 hover:bg-white/15 active:scale-95 text-white text-xl font-bold transition">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUTSCENE INTERATIVA DE NATAL (5 CENAS) ==================== -->
+  <section id="screen-cutscene" class="fixed inset-0 z-50 hidden flex flex-col justify-between overflow-hidden select-none">
+    <div class="relative z-30 flex items-center justify-between px-5 pt-5">
+      <div id="cs-dots" class="flex items-center gap-1.5"></div>
+      <button id="btn-skip-cs" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-md transition">
+        Pular
+      </button>
+    </div>
+    <div id="cs-stage" class="relative z-20 flex-1 flex flex-col items-center justify-center px-6 py-4 text-center overflow-y-auto"></div>
+    <div id="cs-fx" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
+  </section>
+
+  <!-- ==================== APLICATIVO PRINCIPAL ==================== -->
+  <div id="app-shell" class="app-shell hidden flex-col min-h-screen">
+    <!-- Top Bar -->
+    <header class="glass-header sticky top-0 z-30 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div id="top-avatar" class="w-9 h-9 rounded-2xl text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">--</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="top-cousin-name" class="font-display font-extrabold text-xs text-navy truncate">Primo</h1>
+            <span id="sync-badge" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold whitespace-nowrap">🟡 Sincronizando...</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-medium truncate">Porto Seguro • 01 a 06/02/27</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-top-surprise" title="Rever Surpresa de Natal" class="px-2 py-1.5 rounded-xl bg-sunset/10 text-sunset hover:bg-sunset/20 text-[11px] font-bold transition">🎄</button>
+        <button id="btn-top-sos" title="SOS Offline" class="px-2 py-1.5 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 text-[11px] font-extrabold transition">🆘</button>
+        <button id="btn-top-org" title="Painel do Organizador" class="px-2 py-1.5 rounded-xl bg-slate-200/80 text-navy hover:bg-slate-300 text-[11px] font-bold transition">⚙️</button>
+        <button id="btn-top-lock" title="Bloquear / Trocar Primo" class="px-2 py-1.5 rounded-xl bg-navy text-white hover:opacity-90 text-[11px] font-bold transition">🔒</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-28 space-y-5"></main>
+
+    <!-- 5 Abas Inferiores -->
+    <nav class="glass-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-1.5 py-2 flex items-center justify-around">
+      <button data-tab="inicio" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition text-sunset">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[10px] font-bold">Início</span>
+      </button>
+      <button data-tab="voos" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition text-slate-400">
+        <span class="text-lg leading-none">✈️</span>
+        <span class="text-[10px] font-bold">Voos</span>
+      </button>
+      <button data-tab="explorar" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition text-slate-400">
+        <span class="text-lg leading-none">🌴</span>
+        <span class="text-[10px] font-bold">Explorar</span>
+      </button>
+      <button data-tab="casa" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition text-slate-400">
+        <span class="text-lg leading-none">🏡</span>
+        <span class="text-[10px] font-bold">Casa & Mala</span>
+      </button>
+      <button data-tab="gastos" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition text-slate-400">
+        <span class="text-lg leading-none">💸</span>
+        <span class="text-[10px] font-bold">Gastos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL MODO AEROPORTO (TELA CHEIA ALTO CONTRASTE) ==================== -->
+  <div id="modal-airport" class="fixed inset-0 z-[60] hidden bg-black text-white flex flex-col justify-between p-6">
+    <div class="flex items-center justify-between">
+      <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">✈️ Modo Aeroporto</span>
+      <button id="btn-close-airport" class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-bold">Fechar ✕</button>
+    </div>
+    <div id="airport-content" class="my-auto text-center space-y-6"></div>
+    <p class="text-center text-xs text-slate-400">Aumente o brilho da tela ao apresentar no balcão ou portão de embarque.</p>
+  </div>
+
+  <!-- ==================== MODAL SOS OFFLINE ==================== -->
+  <div id="modal-sos" class="fixed inset-0 z-[60] hidden bg-navy/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-black text-lg">🆘 SOS & Emergência Offline</h2>
+          <p class="text-xs text-rose-100">Disponível mesmo sem internet</p>
+        </div>
+        <button id="btn-close-sos" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="sos-body" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AGENDAR ATRAÇÃO NO ROTEIRO ==================== -->
+  <div id="modal-schedule-spot" class="fixed inset-0 z-[60] hidden bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-navy">📅 Agendar no Roteiro</h3>
+        <button id="btn-close-sched-spot" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <p id="sched-spot-name" class="text-xs font-bold text-sunset"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500">Dia</label>
+          <select id="sched-spot-day" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-ice border border-slate-200 text-xs font-bold text-navy">
+            <option value="01/02">01/02 (Seg)</option>
+            <option value="02/02">02/02 (Ter)</option>
+            <option value="03/02">03/02 (Qua)</option>
+            <option value="04/02">04/02 (Qui)</option>
+            <option value="05/02">05/02 (Sex)</option>
+            <option value="06/02">06/02 (Sáb)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500">Horário</label>
+          <input id="sched-spot-time" type="time" value="09:30" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-ice border border-slate-200 text-xs font-bold text-navy" />
+        </div>
+      </div>
+      <button id="btn-confirm-sched-spot" class="w-full py-3 rounded-2xl bg-navy text-white font-display font-bold text-xs shadow-md">Confirmar no Roteiro</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PAINEL DO ORGANIZADOR ==================== -->
+  <div id="modal-organizer" class="fixed inset-0 z-[60] hidden bg-navy/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-ice">
+        <div>
+          <h2 class="font-display font-extrabold text-base text-navy">⚙️ Painel do Organizador</h2>
+          <p class="text-[11px] text-slate-500">Salva no Firebase para os 6 celulares ao vivo</p>
+        </div>
+        <button id="btn-close-org" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div class="flex gap-1.5 px-4 py-2.5 bg-white border-b border-slate-100 overflow-x-auto no-scrollbar">
+        <button data-org-tab="primos" class="org-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy text-white">Primos & PIX</button>
+        <button data-org-tab="voos" class="org-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Voos & Seguro</button>
+        <button data-org-tab="airbnb" class="org-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Airbnb & Segurança</button>
+      </div>
+
+      <div id="org-body" class="p-4 overflow-y-auto space-y-4 flex-1 bg-ice"></div>
+
+      <div class="p-4 bg-white border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-cancel-org" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Cancelar</button>
+        <button id="btn-save-org" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-sunset hover:bg-orange-700 shadow-md">Salvar na Nuvem ☁️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-2xl bg-navy text-white text-xs font-bold shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT + FIREBASE FIRESTORE REAL-TIME ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==================== 1. CONFIGURAÇÃO FIREBASE DO USUÁRIO ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7d4KfusaTihBCI-zMAuo-JvBRYJB7qyc",
+      authDomain: "ferias-dos-primos.firebaseapp.com",
+      projectId: "ferias-dos-primos",
+      storageBucket: "ferias-dos-primos.firebasestorage.app",
+      messagingSenderId: "328258381553",
+      appId: "1:328258381553:web:59d8b57439f3301f746b50",
+      measurementId: "G-7M818Q8FCC"
+    };
+
+    const SHARED_CACHE_KEY = "porto_seguro_shared_cache_v4";
+    const LOCAL_STORAGE_KEY = "porto_seguro_local_v4";
+
+    let db = null;
+    let tripDocRef = null;
+    let syncStatus = "syncing"; // 'live' | 'syncing' | 'offline'
+    let firebasePermissionError = false;
+
+    // ==================== 2. DADOS PADRÃO COMPARTILHADOS ====================
+    const DEFAULT_SHARED_DATA = {
+      pins: {
+        family: "010227",
+        organizer: "060227"
+      },
+      cousins: [
+        { id: "c1", name: "Lucas", initials: "LU", avatarBg: "#0EA5E9", firstFlight: false, pnr: "PS27LU", seatOut: "12A", seatRet: "14A", pix: "lucas@email.com" },
+        { id: "c2", name: "Mariana", initials: "MA", avatarBg: "#E85D2A", firstFlight: false, pnr: "PS27MA", seatOut: "12B", seatRet: "14B", pix: "(31) 99999-0002" },
+        { id: "c3", name: "Sofia", initials: "SO", avatarBg: "#F59E0B", firstFlight: true,  pnr: "PS27SO", seatOut: "12C", seatRet: "14C", pix: "sofia@email.com" },
+        { id: "c4", name: "Gabriel", initials: "GA", avatarBg: "#10B981", firstFlight: true,  pnr: "PS27GA", seatOut: "13A", seatRet: "15A", pix: "(31) 99999-0004" },
+        { id: "c5", name: "Pedro", initials: "PE", avatarBg: "#6366F1", firstFlight: false, pnr: "PS27PE", seatOut: "13B", seatRet: "15B", pix: "pedro@email.com" },
+        { id: "c6", name: "Beatriz", initials: "BE", avatarBg: "#EC4899", firstFlight: false, pnr: "PS27BE", seatOut: "13C", seatRet: "15C", pix: "(31) 99999-0006" }
+      ],
+      flights: {
+        airline: "Azul Linhas Aéreas",
+        originCode: "CNF",
+        originName: "Confins (BH)",
+        destCode: "BPS",
+        destName: "Porto Seguro",
+        outFlight: "AD 4120",
+        outDate: "01/02/2027",
+        outTime: "08:40 → 10:15",
+        outGate: "Portão 14",
+        retFlight: "AD 4121",
+        retDate: "06/02/2027",
+        retTime: "17:30 → 19:05",
+        retGate: "Portão 03",
+        baggage: "1 item pessoal (mochila) + 1 mala de mão até 10kg"
+      },
+      insurance: {
+        provider: "Assist Card Brasil",
+        policy: "AC-2027-984512-BR",
+        phone24h: "+55 11 3191-8700",
+        coverage: "Despesas médicas até R$ 60.000, extravio de bagagem, atraso de voo e telemedicina 24h."
+      },
+      airbnb: {
+        name: "Casa Brisa de Taperapuã",
+        address: "Rua das Palmeiras, 420, Praia de Taperapuã, Porto Seguro - BA",
+        checkIn: "01/02/2027 às 14:00",
+        checkOut: "06/02/2027 às 11:00",
+        wifiName: "BrisaTaperapua_5G",
+        wifiPass: "PortoSeguro2027!",
+        notes: "Fechadura digital #2027* • Piscina liberada até 21h • Silêncio após 22h.",
+        emergencyContact: "Carlos (Anfitrião) • (73) 99988-1234"
+      },
+      schedule: [
+        { id: "s1", day: "01/02", time: "06:00", title: "Encontro no Aeroporto (CNF)", place: "", icon: "🚗" },
+        { id: "s2", day: "01/02", time: "08:40", title: "Decolagem para Porto Seguro!", place: "", icon: "✈️" },
+        { id: "s3", day: "01/02", time: "14:00", title: "Check-in no Airbnb & Piscina", place: "", icon: "🏡" },
+        { id: "s4", day: "01/02", time: "19:30", title: "Passarela do Descobrimento", place: "Passarela do Descobrimento, Porto Seguro - BA", icon: "🍹" },
+        { id: "s5", day: "06/02", time: "11:00", title: "Check-out do Airbnb", place: "", icon: "🧳" },
+        { id: "s6", day: "06/02", time: "15:30", title: "Chegada no Aeroporto (BPS)", place: "Aeroporto de Porto Seguro - BA", icon: "🛫" }
+      ],
+      expenses: [
+        { id: "e1", desc: "Compras Mercado (Café da manhã)", cat: "Mercado", amount: 360.00, paidBy: "c1", participants: ["c1","c2","c3","c4","c5","c6"], date: "01/02" },
+        { id: "e2", desc: "Almoço Cabana Axé Moi", cat: "Praia/Lanches", amount: 420.00, paidBy: "c2", participants: ["c1","c2","c3","c4","c5","c6"], date: "01/02" }
+      ],
+      paidSettlements: {},
+      spotVotes: {
+        "taperapua": ["c1", "c3"],
+        "pitinga": ["c2", "c4", "c5"],
+        "quadrado": ["c1", "c2", "c3", "c6"]
+      }
+    };
+
+    // ==================== 3. CATÁLOGO DE 12 PRAIAS & ATRAÇÕES REAIS ====================
+    const SPOTS_CATALOG = [
+      { id: "taperapua", name: "Praia de Taperapuã (Axé Moi & Tôa Tôa)", region: "Orla Norte", tag: "Praia & Agito", query: "Praia de Taperapua, Porto Seguro - BA", transit: "Ônibus da Orla Norte (Viação Brasileiro) passa na Av. Beira Mar a cada 10–15 min. Desça em frente ao Axé Moi ou Tôa Tôa." },
+      { id: "muta", name: "Praia do Mutá", region: "Orla Norte", tag: "Praia Calma", query: "Praia do Muta, Porto Seguro - BA", transit: "Pegue o ônibus sentido Coroa Vermelha / Cabrália na Av. Beira Mar. Mar calmo e sem ondas, ótimo para relaxar." },
+      { id: "coroa", name: "Coroa Vermelha", region: "Orla Norte", tag: "Praia & Compras", query: "Praia de Coroa Vermelha, Santa Cruz Cabralia - BA", transit: "Ônibus linha Porto Seguro → Santa Cruz Cabrália (passa na Orla Norte). Desça na feirinha indígena de Coroa Vermelha." },
+      { id: "historico", name: "Centro Histórico (Cidade Alta)", region: "Centro", tag: "História & Mirante", query: "Centro Historico de Porto Seguro - BA", transit: "Ônibus da Orla Norte até o Terminal/Centro, depois subida a pé pela ladeira ou mototáxi/Uber curto até o Marco do Descobrimento." },
+      { id: "passarela", name: "Passarela do Descobrimento", region: "Centro", tag: "Noite & Gastronomia", query: "Passarela do Descobrimento, Porto Seguro - BA", transit: "Qualquer ônibus da Orla Norte sentido Centro deixa bem próximo. À noite, dividir 2 Ubers em 6 sai bem em conta." },
+      { id: "pitinga", name: "Praia da Pitinga", region: "Arraial d'Ajuda", tag: "Falésias", query: "Praia da Pitinga, Arraial d'Ajuda - BA", transit: "1) Ônibus até a Balsa de Porto Seguro. 2) Atravesse a balsa a pé (~10 min). 3) Na saída, pegue van ou ônibus para Arraial/Pitinga." },
+      { id: "mucuge_praia", name: "Praia de Mucugê", region: "Arraial d'Ajuda", tag: "Piscinas Naturais", query: "Praia de Mucuge, Arraial d'Ajuda - BA", transit: "Atravesse a balsa para Arraial e pegue a van até a Rua do Mucugê (15 min), depois desça a ladeira a pé até a praia." },
+      { id: "mucuge_rua", name: "Rua do Mucugê", region: "Arraial d'Ajuda", tag: "Noite & Charme", query: "Rua do Mucuge, Arraial d'Ajuda - BA", transit: "Balsa para Arraial + van direta até o centro de Arraial d'Ajuda. Balsa funciona 24h (de madrugada de hora em hora)." },
+      { id: "ecoparque", name: "Eco Parque Arraial d'Ajuda", region: "Arraial d'Ajuda", tag: "Parque Aquático", query: "Arraial d'Ajuda Eco Parque - BA", transit: "Após atravessar a balsa, pegue a van sentido centro de Arraial e peça para descer na Estrada da Balsa, na porta do Eco Parque." },
+      { id: "taipe", name: "Praia de Taípe", region: "Arraial d'Ajuda", tag: "Paraíso Isolado", query: "Praia de Taipe, Arraial d'Ajuda - BA", transit: "Balsa + ônibus/van sentido Trancoso pela estrada de terra/asfalto, descendo no acesso à Lagoa Azul / Taípe (ou Uber/transfer em 6)." },
+      { id: "quadrado", name: "Quadrado de Trancoso", region: "Trancoso", tag: "Cartão Postal", query: "Quadrado de Trancoso, Porto Seguro - BA", transit: "1) Balsa para Arraial. 2) Na saída da balsa, pegue o ônibus Viação Águia Azul para Trancoso (~1h15). Desça no centro e suba ao Quadrado." },
+      { id: "coqueiros", name: "Praia dos Coqueiros", region: "Trancoso", tag: "Praia & Barzinhos", query: "Praia dos Coqueiros, Trancoso - BA", transit: "Chegando ao Quadrado de Trancoso de ônibus (via Balsa), siga pela trilha à direita da igrejinha (10 min a pé) até a praia." }
+    ];
+
+    const DEFAULT_CHECKLIST_ITEMS = [
+      { id: "k1", cat: "Documentos & Voo", text: "RG ou CNH original com foto" },
+      { id: "k2", cat: "Documentos & Voo", text: "Cartão de embarque salvo no celular" },
+      { id: "k3", cat: "Documentos & Voo", text: "Apólice do Seguro Viagem / Plano de Saúde" },
+      { id: "k4", cat: "Mala de Mão (Regras)", text: "Líquidos em frascos de até 100ml" },
+      { id: "k5", cat: "Mala de Mão (Regras)", text: "Powerbank (sempre na mala de mão!)" },
+      { id: "k6", cat: "Mala de Mão (Regras)", text: "Chiclete/bala para pressão no ouvido" },
+      { id: "k7", cat: "Mala de Mão (Regras)", text: "Fone de ouvido + casaco leve" },
+      { id: "k8", cat: "Praia & Sol", text: "Protetor solar FPS 50+ e pós-sol" },
+      { id: "k9", cat: "Praia & Sol", text: "Óculos de sol, boné/chapéu e canga" },
+      { id: "k10", cat: "Praia & Sol", text: "Roupas de banho (3–4 peças) e chinelo" },
+      { id: "k11", cat: "Roupas & Higiene", text: "Roupas leves e looks para a noite" },
+      { id: "k12", cat: "Roupas & Higiene", text: "Kit higiene, repelente e remédios pessoais" }
+    ];
+
+    const FIRST_FLIGHT_STEPS = [
+      { id: "ff1", title: "1. Check-in online (48h antes)", desc: "Faça pelo app da companhia usando seu localizador e salve o QR Code." },
+      { id: "ff2", title: "2. Chegada ao aeroporto (2h antes)", desc: "Sem pressa! Ótima hora para tirar foto da galera junta no saguão." },
+      { id: "ff3", title: "3. Raio-X e Segurança", desc: "Retire celular, cinto, relógio e notebook/powerbank na bandeja." },
+      { id: "ff4", title: "4. Portão de Embarque", desc: "Confira o painel eletrônico — o portão pode mudar antes do voo." },
+      { id: "ff5", title: "5. Decolagem & Modo Avião", desc: "Ative o Modo Avião, aperte o cinto, masque chiclete e aproveite a vista!" }
+    ];
+
+    // ==================== 4. ESTADO LOCAL E COMPARTILHADO ====================
+    let sharedData = loadSharedCache();
+    let localData = loadLocalData();
+
+    let appState = {
+      currentCousinId: null,
+      pinMode: "family", // 'family' | 'organizer'
+      pinBuffer: "",
+      pendingCousinId: null,
+      cutsceneStep: 1,
+      activeTab: "inicio",
+      boardingLeg: "out", // 'out' | 'ret'
+      exploreFilter: "Todos",
+      casaSubTab: "airbnb", // 'airbnb' | 'roteiro' | 'mala'
+      orgTab: "primos",
+      schedulingSpotId: null
+    };
+
+    function loadSharedCache() {
+      try {
+        const raw = localStorage.getItem(SHARED_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_SHARED_DATA, ...parsed };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SHARED_DATA));
+    }
+
+    function saveSharedCache(data) {
+      try { localStorage.setItem(SHARED_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { seenCutscene: {}, checklists: {}, customChecklistItems: {}, ffSteps: {} };
+    }
+
+    function saveLocalData() {
+      try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localData)); } catch (e) {}
+    }
+
+    // ==================== 5. FIREBASE FIRESTORE REAL-TIME ====================
+    function updateSyncBadge() {
+      const badge = document.getElementById("sync-badge");
+      if (!badge) return;
+      if (syncStatus === "live") {
+        badge.textContent = "🟢 Ao vivo";
+        badge.className = "px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold whitespace-nowrap";
+      } else if (syncStatus === "syncing") {
+        badge.textContent = "🟡 Sincronizando...";
+        badge.className = "px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold whitespace-nowrap";
+      } else {
+        badge.textContent = "⚪ Offline";
+        badge.className = "px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold whitespace-nowrap";
+      }
+    }
+
+    async function initFirebaseRealtime() {
+      try {
+        syncStatus = "syncing";
+        updateSyncBadge();
+
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        tripDocRef = doc(db, "viagem_porto_seguro", "estado_principal");
+
+        onSnapshot(
+          tripDocRef,
+          async (snapshot) => {
+            firebasePermissionError = false;
+            if (snapshot.exists()) {
+              const cloudData = snapshot.data();
+              sharedData = { ...DEFAULT_SHARED_DATA, ...cloudData };
+              saveSharedCache(sharedData);
+              syncStatus = "live";
+              updateSyncBadge();
+              refreshVisibleScreens();
+            } else {
+              // Primeiro acesso: cria o documento automaticamente com os dados padrão
+              try {
+                await setDoc(tripDocRef, DEFAULT_SHARED_DATA, { merge: true });
+                syncStatus = "live";
+                updateSyncBadge();
+              } catch (writeErr) {
+                handleFirebaseError(writeErr);
+              }
+            }
+          },
+          (error) => {
+            handleFirebaseError(error);
+          }
+        );
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+    }
+
+    function handleFirebaseError(err) {
+      console.warn("Firebase status:", err?.code || err?.message || err);
+      if (err && (err.code === "permission-denied" || String(err.message).includes("permission"))) {
+        firebasePermissionError = true;
+      }
+      syncStatus = "offline";
+      updateSyncBadge();
+    }
+
+    async function persistSharedData(partialUpdate) {
+      sharedData = { ...sharedData, ...partialUpdate };
+      saveSharedCache(sharedData);
+      refreshVisibleScreens();
+
+      if (!tripDocRef) return;
+      try {
+        syncStatus = "syncing";
+        updateSyncBadge();
+        await setDoc(tripDocRef, partialUpdate, { merge: true });
+        syncStatus = "live";
+        firebasePermissionError = false;
+        updateSyncBadge();
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+    }
+
+    function refreshVisibleScreens() {
+      if (!document.getElementById("screen-identify").classList.contains("hidden")) {
+        renderIdentifyScreen();
+      }
+      if (!document.getElementById("app-shell").classList.contains("hidden")) {
+        updateTopBar();
+        renderActiveTab();
+      }
+    }
+
+    // ==================== 6. UTILITÁRIOS ====================
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function copyText(text, label = "Copiado!") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`✓ ${label}`);
+      } catch (e) {
+        showToast("Não foi possível copiar");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function getCurrentCousin() {
+      return sharedData.cousins.find(c => c.id === appState.currentCousinId) || sharedData.cousins[0];
+    }
+
+    function getCousinName(id) {
+      return sharedData.cousins.find(c => c.id === id)?.name || "Primo";
+    }
+
+    function buildMapsRouteUrl(destinationQuery, mode = "transit") {
+      const origin = encodeURIComponent(sharedData.airbnb.address || "Praia de Taperapua, Porto Seguro - BA");
+      const dest = encodeURIComponent(destinationQuery);
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=${mode}`;
+    }
+
+    // ==================== 7. TELA 1: IDENTIFICAÇÃO ANTI-SPOILER ====================
+    function initIdentifyStars() {
+      const box = document.getElementById("identify-stars");
+      let html = "";
+      for (let i = 0; i < 30; i++) {
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const size = 2 + Math.random() * 2.5;
+        html += `<div class="star absolute rounded-full bg-white" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;--dur:${2+Math.random()*3}s;--delay:${Math.random()*2}s"></div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function renderIdentifyScreen() {
+      const grid = document.getElementById("identify-grid");
+      grid.innerHTML = sharedData.cousins.map(c => `
+        <button data-pick-id="${c.id}" class="id-pick-btn p-4 rounded-3xl bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md flex flex-col items-center gap-2.5 transition active:scale-95">
+          <div class="w-12 h-12 rounded-2xl text-white font-display font-extrabold text-base flex items-center justify-center shadow-md" style="background:${c.avatarBg}">
+            ${c.initials}
+          </div>
+          <span class="font-display font-bold text-sm text-white">${c.name}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".id-pick-btn").forEach(btn => {
+        btn.onclick = () => {
+          appState.pendingCousinId = btn.getAttribute("data-pick-id");
+          openPinScreen("family");
+        };
+      });
+    }
+
+    // ==================== 8. TELA 2: PIN DE 6 DÍGITOS ====================
+    function openPinScreen(mode) {
+      appState.pinMode = mode;
+      appState.pinBuffer = "";
+      document.getElementById("pin-error").textContent = "";
+
+      const avatar = document.getElementById("pin-avatar");
+      const title = document.getElementById("pin-title");
+      const sub = document.getElementById("pin-subtitle");
+      const backBtn = document.getElementById("btn-pin-back");
+
+      if (mode === "family") {
+        const c = sharedData.cousins.find(x => x.id === appState.pendingCousinId) || sharedData.cousins[0];
+        avatar.textContent = c.initials;
+        avatar.style.backgroundColor = c.avatarBg;
+        title.textContent = `Olá, ${c.name}!`;
+        sub.textContent = "Digite o código de 6 dígitos da família";
+        backBtn.textContent = "Trocar pessoa";
+      } else {
+        avatar.textContent = "⚙️";
+        avatar.style.backgroundColor = "#E85D2A";
+        title.textContent = "Área do Organizador";
+        sub.textContent = "Digite o PIN de 6 dígitos do organizador";
+        backBtn.textContent = "Cancelar";
+      }
+
+      updatePinDots();
+      document.getElementById("screen-pin").classList.remove("hidden");
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll("#pin-dots .pin-dot");
+      dots.forEach((d, idx) => {
+        if (idx < appState.pinBuffer.length) {
+          d.classList.add("bg-amber-400", "border-amber-400", "scale-110");
+          d.classList.remove("border-white/40");
+        } else {
+          d.classList.remove("bg-amber-400", "border-amber-400", "scale-110");
+          d.classList.add("border-white/40");
+        }
+      });
+    }
+
+    function handlePinDigit(digit) {
+      if (appState.pinBuffer.length >= 6) return;
+      appState.pinBuffer += digit;
+      document.getElementById("pin-error").textContent = "";
+      updatePinDots();
+
+      if (appState.pinBuffer.length === 6) {
+        setTimeout(validatePin, 140);
+      }
+    }
+
+    function validatePin() {
+      const expected = appState.pinMode === "family"
+        ? (sharedData.pins?.family || "010227")
+        : (sharedData.pins?.organizer || "060227");
+
+      if (appState.pinBuffer === expected) {
+        document.getElementById("screen-pin").classList.add("hidden");
+        if (appState.pinMode === "family") {
+          appState.currentCousinId = appState.pendingCousinId;
+          document.getElementById("screen-identify").classList.add("hidden");
+          const alreadySeen = localData.seenCutscene?.[appState.currentCousinId];
+          if (!alreadySeen) {
+            startCutscene(1);
+          } else {
+            enterMainApp();
+          }
+        } else {
+          openOrganizerModal();
+        }
+      } else {
+        const dotsBox = document.getElementById("pin-dots");
+        dotsBox.classList.remove("animate-shake");
+        void dotsBox.offsetWidth;
+        dotsBox.classList.add("animate-shake");
+        document.getElementById("pin-error").textContent = "Código incorreto. Tente novamente.";
+        appState.pinBuffer = "";
+        updatePinDots();
+      }
+    }
+
+    // ==================== 9. CUTSCENE DE NATAL (5 CENAS) ====================
+    function startCutscene(step = 1) {
+      appState.cutsceneStep = step;
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("screen-cutscene").classList.remove("hidden");
+      renderCutscene();
+    }
+
+    function finishCutscene() {
+      if (appState.currentCousinId) {
+        localData.seenCutscene[appState.currentCousinId] = true;
+        saveLocalData();
+      }
+      document.title = "Operação Porto Seguro ✈️";
+      document.getElementById("screen-cutscene").classList.add("hidden");
+      enterMainApp();
+    }
+
+    function renderCutscene() {
+      const overlay = document.getElementById("screen-cutscene");
+      const stage = document.getElementById("cs-stage");
+      const fx = document.getElementById("cs-fx");
+      const dots = document.getElementById("cs-dots");
+      const me = getCurrentCousin();
+
+      dots.innerHTML = [1,2,3,4,5].map(n => `
+        <div class="h-1.5 rounded-full transition-all ${n === appState.cutsceneStep ? 'w-6 bg-white' : 'w-1.5 bg-white/35'}"></div>
+      `).join("");
+      fx.innerHTML = "";
+
+      if (appState.cutsceneStep === 1) {
+        overlay.style.background = "linear-gradient(180deg, #050E1E 0%, #0B1B34 65%, #162B47 100%)";
+        let fxHtml = "";
+        for (let i = 0; i < 24; i++) {
+          fxHtml += `<div class="star absolute rounded-full bg-white" style="left:${Math.random()*100}%;top:${Math.random()*70}%;width:3px;height:3px;--dur:${2+Math.random()*3}s"></div>`;
+        }
+        for (let i = 0; i < 14; i++) {
+          fxHtml += `<div class="snowflake absolute text-amber-200/50 text-xs" style="left:${Math.random()*100}%;--dur:${5+Math.random()*4}s;--delay:${Math.random()*3}s">✦</div>`;
+        }
+        fx.innerHTML = fxHtml;
+
+        stage.innerHTML = `
+          <div class="max-w-sm mx-auto space-y-6 fade-slide-up">
+            <div class="w-24 h-24 mx-auto rounded-3xl bg-white/10 border border-amber-400/30 flex items-center justify-center text-5xl shadow-2xl">🎁</div>
+            <div class="space-y-2.5">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Surpresa de Natal</p>
+              <h1 class="font-display font-black text-3xl text-white">Feliz Natal, ${me.name}! 🎄✨</h1>
+              <p class="text-slate-300 text-sm leading-relaxed">Preparamos um presente que não cabe embaixo da árvore e vai marcar o nosso 2027 para sempre.</p>
+            </div>
+            <button id="cs-btn-1" class="w-full py-4 rounded-2xl bg-sunset hover:bg-orange-600 text-white font-display font-bold text-base shadow-xl active:scale-95 transition">Abrir meu presente ✨</button>
+          </div>
+        `;
+        document.getElementById("cs-btn-1").onclick = () => { appState.cutsceneStep = 2; renderCutscene(); };
+      }
+      else if (appState.cutsceneStep === 2) {
+        overlay.style.background = "linear-gradient(180deg, #0EA5E9 0%, #38BDF8 35%, #FB923C 75%, #E85D2A 100%)";
+        stage.innerHTML = `
+          <div class="max-w-sm mx-auto space-y-6 fade-slide-up">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold">📅 01 a 06 de Fevereiro de 2027</span>
+            <div class="space-y-2">
+              <p class="text-white/90 font-semibold text-sm">1ª Viagem Oficial dos 6 Primos</p>
+              <h1 class="font-display font-black text-4xl text-white drop-shadow-md">PORTO SEGURO<br/><span class="text-2xl text-amber-100">BAHIA 🌴☀️</span></h1>
+            </div>
+            <div class="p-4 rounded-2xl bg-navy/25 border border-white/20 text-white text-sm">
+              Praia, sol, resenha e uma casa só pra gente... mas calma que a maior surpresa vem agora!
+            </div>
+            <button id="cs-btn-2" class="w-full py-4 rounded-2xl bg-navy text-white font-display font-bold text-base shadow-xl active:scale-95 transition">Continuar →</button>
+          </div>
+        `;
+        document.getElementById("cs-btn-2").onclick = () => { appState.cutsceneStep = 3; renderCutscene(); };
+      }
+      else if (appState.cutsceneStep === 3) {
+        overlay.style.background = "linear-gradient(180deg, #0B1B34 0%, #0369A1 55%, #0EA5E9 100%)";
+        const colors = ["#E85D2A", "#FACC15", "#38BDF8", "#FFFFFF", "#34D399", "#F472B6"];
+        let fxHtml = "";
+        for (let i = 0; i < 36; i++) {
+          fxHtml += `<div class="confetti-piece" style="left:${Math.random()*100}%;background:${colors[i%colors.length]};--dur:${2.2+Math.random()*2}s;--delay:${Math.random()*1}s"></div>`;
+        }
+        fx.innerHTML = fxHtml;
+
+        stage.innerHTML = `
+          <div class="max-w-sm mx-auto space-y-5 fade-slide-up">
+            <p class="text-sky-200 text-sm font-medium">Esquece horas infinitas de estrada...</p>
+            <div class="h-36 flex items-center justify-center overflow-hidden">
+              <svg class="plane-takeoff w-48 h-32 drop-shadow-2xl" viewBox="0 0 240 120" fill="none">
+                <path d="M10 92 Q 70 85 115 65" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <path d="M75 68 L178 44 C198 39 212 45 215 52 C217 58 205 65 186 69 L82 88 L64 78 Z" fill="#FFFFFF"/>
+                <path d="M74 70 L54 44 L70 41 L92 65 Z" fill="#E85D2A"/>
+                <path d="M122 65 L154 92 L170 88 L148 59 Z" fill="#E2E8F0"/>
+                <circle cx="175" cy="54" r="3" fill="#0B1B34"/><circle cx="163" cy="57" r="3" fill="#0B1B34"/>
+                <circle cx="151" cy="59.5" r="3" fill="#0B1B34"/><circle cx="139" cy="62" r="3" fill="#0B1B34"/>
+                <path d="M190 47 L203 48 C206 49 207 52 204 54 L190 54 Z" fill="#0EA5E9"/>
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-sunset text-white text-xs font-extrabold uppercase">Plot Twist Confirmado</span>
+              <h1 class="font-display font-black text-4xl text-white">Nós vamos de AVIÃO! ✈️</h1>
+              <p class="text-sky-100 text-sm">Todos os 6 primos juntos nas nuvens rumo à Bahia!</p>
+            </div>
+            <button id="cs-btn-3" class="w-full py-4 rounded-2xl bg-white text-navy font-display font-bold text-base shadow-xl active:scale-95 transition">Ver os 6 Primos a Bordo →</button>
+          </div>
+        `;
+        document.getElementById("cs-btn-3").onclick = () => { appState.cutsceneStep = 4; renderCutscene(); };
+      }
+      else if (appState.cutsceneStep === 4) {
+        overlay.style.background = "linear-gradient(180deg, #0B1B34 0%, #1F2937 100%)";
+        const firstNames = sharedData.cousins.filter(c => c.firstFlight).map(c => c.name).join(" e ");
+
+        const seatsHtml = sharedData.cousins.map((c, idx) => {
+          const isMe = c.id === me.id;
+          return `
+            <div class="relative bg-slate-800/85 border ${c.firstFlight ? 'border-amber-400 ring-2 ring-amber-400/35' : isMe ? 'border-sky-400 ring-2 ring-sky-400/35' : 'border-white/10'} rounded-2xl p-2.5 flex flex-col items-center gap-1.5 shadow-lg">
+              ${c.firstFlight ? `<span class="absolute -top-2.5 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-sunset text-[8px] font-extrabold text-white shadow whitespace-nowrap">⭐ PRIMEIRO VOO!</span>` : ''}
+              <div class="w-12 h-14 rounded-t-full rounded-b-xl bg-gradient-to-b from-sky-400 to-sky-200 border-2 border-slate-300 relative overflow-hidden flex items-end justify-center">
+                <div class="cloud-drift absolute top-2 w-8 h-3 bg-white/80 rounded-full" style="--dur:${5+idx}s"></div>
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-extrabold shadow mb-1 z-10" style="background:${c.avatarBg}">${c.initials}</div>
+              </div>
+              <p class="text-white text-xs font-bold truncate max-w-full">${c.name}</p>
+              <span class="text-[9px] font-extrabold ${isMe ? 'text-sky-300' : 'text-slate-400'}">${isMe ? 'VOCÊ ✈️' : `Assento ${c.seatOut}`}</span>
+            </div>
+          `;
+        }).join("");
+
+        stage.innerHTML = `
+          <div class="max-w-sm w-full mx-auto space-y-4 fade-slide-up">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Cabine Exclusiva • 6 Primos</p>
+              <h2 class="font-display font-black text-2xl text-white">Todos Juntos nas Nuvens ☁️</h2>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 pt-2">${seatsHtml}</div>
+            ${me.firstFlight ? `
+              <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/25 to-sunset/25 border border-amber-400/60 text-left flex items-start gap-2.5">
+                <span class="text-2xl">🥹</span>
+                <div>
+                  <p class="text-amber-300 font-display font-extrabold text-xs uppercase">Para você, ${me.name}!</p>
+                  <p class="text-white text-xs leading-relaxed mt-0.5">Seu <strong>primeiro voo de avião</strong> vai ser ao lado dos seus primos rumo a Porto Seguro. Prepara o coração e a janela!</p>
+                </div>
+              </div>
+            ` : firstNames ? `
+              <div class="p-3 rounded-2xl bg-white/10 border border-amber-400/30 text-xs text-slate-200">
+                🥂 <strong>${firstNames}</strong> vão voar de avião pela primeira vez — vamos tornar esse momento inesquecível!
+              </div>
+            ` : ''}
+            <button id="cs-btn-4" class="w-full py-4 rounded-2xl bg-sunset hover:bg-orange-600 text-white font-display font-bold text-base shadow-xl active:scale-95 transition">Continuar →</button>
+          </div>
+        `;
+        document.getElementById("cs-btn-4").onclick = () => { appState.cutsceneStep = 5; renderCutscene(); };
+      }
+      else if (appState.cutsceneStep === 5) {
+        overlay.style.background = "linear-gradient(180deg, #0B1B34 0%, #162B47 100%)";
+        stage.innerHTML = `
+          <div class="max-w-sm mx-auto space-y-6 fade-slide-up">
+            <div class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-white font-display font-black text-2xl shadow-2xl" style="background:${me.avatarBg}">${me.initials}</div>
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Cartão de Embarque Emitido</p>
+              <h2 class="font-display font-black text-3xl text-white">Tudo pronto, ${me.name}!</h2>
+              <p class="text-slate-300 text-sm">Seu cartão de embarque, praias, transporte público, Airbnb e divisão de gastos já estão liberados no app.</p>
+            </div>
+            <button id="cs-btn-5" class="w-full py-4 rounded-2xl bg-sunset hover:bg-orange-600 text-white font-display font-extrabold text-base shadow-xl active:scale-95 transition">Embarcar na Operação ✈️ </button>
+          </div>
+        `;
+        document.getElementById("cs-btn-5").onclick = finishCutscene;
+      }
+    }
+
+    // ==================== 10. APP PRINCIPAL E NAVEGAÇÃO ====================
+    function enterMainApp() {
+      document.title = "Operação Porto Seguro ✈️";
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("app-shell").classList.add("flex");
+      updateTopBar();
+      updateSyncBadge();
+      renderActiveTab();
+    }
+
+    function updateTopBar() {
+      const me = getCurrentCousin();
+      const av = document.getElementById("top-avatar");
+      av.textContent = me.initials;
+      av.style.backgroundColor = me.avatarBg;
+      document.getElementById("top-cousin-name").textContent = me.name;
+    }
+
+    function renderActiveTab() {
+      const main = document.getElementById("main-content");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === appState.activeTab;
+        btn.classList.toggle("text-sunset", active);
+        btn.classList.toggle("text-slate-400", !active);
+      });
+
+      if (appState.activeTab === "inicio") renderTabInicio(main);
+      else if (appState.activeTab === "voos") renderTabVoos(main);
+      else if (appState.activeTab === "explorar") renderTabExplorar(main);
+      else if (appState.activeTab === "casa") renderTabCasa(main);
+      else if (appState.activeTab === "gastos") renderTabGastos(main);
+    }
+
+    // --- ABA 1: INÍCIO ---
+    function getChecklistForCurrentCousin() {
+      const cid = getCurrentCousin().id;
+      const custom = localData.customChecklistItems?.[cid] || [];
+      const doneMap = localData.checklists?.[cid] || {};
+      return [...DEFAULT_CHECKLIST_ITEMS, ...custom].map(item => ({ ...item, done: !!doneMap[item.id] }));
+    }
+
+    function renderTabInicio(container) {
+      const me = getCurrentCousin();
+      const fl = sharedData.flights;
+      const isOut = appState.boardingLeg === "out";
+      const totalExp = (sharedData.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const chkList = getChecklistForCurrentCousin();
+      const chkPct = Math.round((chkList.filter(i => i.done).length / Math.max(1, chkList.length)) * 100);
+      const nextEv = (sharedData.schedule || [])[0] || { day: "01/02", time: "08:40", title: "Embarque!", icon: "✈️" };
+      const ffDone = localData.ffSteps?.[me.id] || {};
+
+      container.innerHTML = `
+        <!-- Contagem Regressiva -->
+        <div class="rounded-3xl bg-navy p-4 text-white shadow-lg flex items-center justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Contagem Regressiva</p>
+            <p class="text-xs text-slate-300 mt-0.5">Embarque • ${fl.outDate}</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-center">
+            <div class="bg-white/10 rounded-xl px-2.5 py-1.5 min-w-[46px]"><div id="cd-days" class="font-display font-black text-base text-sunset">--</div><div class="text-[9px] text-slate-300">DIAS</div></div>
+            <div class="bg-white/10 rounded-xl px-2.5 py-1.5 min-w-[40px]"><div id="cd-hrs" class="font-display font-black text-base">--</div><div class="text-[9px] text-slate-300">HRS</div></div>
+            <div class="bg-white/10 rounded-xl px-2.5 py-1.5 min-w-[40px]"><div id="cd-min" class="font-display font-black text-base">--</div><div class="text-[9px] text-slate-300">MIN</div></div>
+          </div>
+        </div>
+
+        <!-- Cartão de Embarque Apple Wallet -->
+        <div class="rounded-3xl bg-gradient-to-br from-navy via-graphite to-navy text-white p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex bg-white/10 p-1 rounded-xl text-[11px] font-bold">
+              <button id="btn-leg-out" class="px-3 py-1 rounded-lg transition ${isOut ? 'bg-sunset text-white' : 'text-slate-300'}">Ida (01/02)</button>
+              <button id="btn-leg-ret" class="px-3 py-1 rounded-lg transition ${!isOut ? 'bg-sunset text-white' : 'text-slate-300'}">Volta (06/02)</button>
+            </div>
+            <button id="btn-open-airport" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold">✈️ Modo Aeroporto</button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-display font-black text-3xl">${isOut ? fl.originCode : fl.destCode}</p>
+              <p class="text-[11px] text-slate-300">${isOut ? fl.originName : fl.destName}</p>
+            </div>
+            <div class="flex-1 px-3 flex flex-col items-center">
+              <span class="text-sunset text-lg">✈️</span>
+              <div class="w-full h-[2px] bg-white/20 rounded-full my-1"></div>
+              <span class="text-[10px] text-sky-300 font-bold">${isOut ? fl.outFlight : fl.retFlight}</span>
+            </div>
+            <div class="text-right">
+              <p class="font-display font-black text-3xl text-sky-300">${isOut ? fl.destCode : fl.originCode}</p>
+              <p class="text-[11px] text-slate-300">${isOut ? fl.destName : fl.originName}</p>
+            </div>
+          </div>
+
+          <div class="ticket-divider pt-4 grid grid-cols-3 gap-2 text-xs">
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase">Passageiro</p>
+              <p class="font-bold truncate">${me.name}</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase">Assento</p>
+              <p class="font-display font-extrabold text-sunset">${isOut ? me.seatOut : me.seatRet}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] text-slate-400 uppercase">Localizador</p>
+              <button id="btn-copy-my-pnr" class="font-mono font-bold text-sky-300 underline decoration-dotted">${me.pnr} 📋</button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+            <span>🕒 <strong class="text-white">${isOut ? fl.outTime : fl.retTime}</strong></span>
+            <span>🚪 <strong class="text-white">${isOut ? fl.outGate : fl.retGate}</strong></span>
+          </div>
+        </div>
+
+        <!-- Resumo Rápido -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="window._goTab('gastos')" class="text-left bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500">Gastos do Grupo</p>
+            <p class="font-display font-extrabold text-lg text-navy mt-1">${formatBRL(totalExp)}</p>
+            <p class="text-[11px] text-sunset font-bold mt-0.5">Ver divisão e PIX →</p>
+          </button>
+          <button onclick="window._goTab('casa', 'mala')" class="text-left bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500">Minha Mala</p>
+            <p class="font-display font-extrabold text-lg text-navy mt-1">${chkPct}% pronta</p>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+              <div class="h-full bg-ocean rounded-full" style="width:${chkPct}%"></div>
+            </div>
+          </button>
+        </div>
+
+        <button onclick="window._goTab('casa', 'roteiro')" class="w-full text-left bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-sky-50 flex items-center justify-center text-lg">${nextEv.icon || '📅'}</div>
+            <div>
+              <p class="text-[10px] font-bold uppercase text-ocean">Próximo no Roteiro • ${nextEv.day} às ${nextEv.time}</p>
+              <p class="font-bold text-sm text-navy">${nextEv.title}</p>
+            </div>
+          </div>
+          <span class="text-slate-400 font-bold">→</span>
+        </button>
+
+        <!-- Guia Interativo do Primeiro Voo -->
+        <div class="rounded-3xl ${me.firstFlight ? 'bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-sunset/40' : 'bg-white border border-slate-200/80'} p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-extrabold text-sm text-navy">✈️ Guia Interativo do Primeiro Voo</h3>
+              <p class="text-[11px] text-slate-500">Marque cada etapa no dia do embarque</p>
+            </div>
+            ${me.firstFlight ? `<span class="px-2 py-0.5 rounded-full bg-sunset text-white text-[10px] font-extrabold">⭐ 1º VOO</span>` : ''}
+          </div>
+
+          <div class="space-y-2">
+            ${FIRST_FLIGHT_STEPS.map(st => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/90 border border-slate-100 cursor-pointer">
+                <input type="checkbox" data-ff-id="${st.id}" class="ff-check mt-0.5 w-4 h-4 accent-sunset" ${ffDone[st.id] ? 'checked' : ''} />
+                <div class="text-xs">
+                  <p class="font-bold ${ffDone[st.id] ? 'line-through text-slate-400' : 'text-navy'}">${st.title}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${st.desc}</p>
+                </div>
+              </label>
+            `).join("")}
+          </div>
+
+          <!-- Comparativo Mala de Mão vs Proibido -->
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="font-bold text-emerald-800 mb-1">✅ Pode na Mão</p>
+              <ul class="space-y-0.5 text-emerald-900">
+                <li>• Powerbank e celular</li>
+                <li>• Remédios e documentos</li>
+                <li>• Líquidos até 100ml</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+              <p class="font-bold text-rose-800 mb-1">🚫 Proibido na Mão</p>
+              <ul class="space-y-0.5 text-rose-900">
+                <li>• Tesouras e canivetes</li>
+                <li>• Frascos &gt; 100ml</li>
+                <li>• Aerossóis inflamáveis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-leg-out").onclick = () => { appState.boardingLeg = "out"; renderTabInicio(container); };
+      document.getElementById("btn-leg-ret").onclick = () => { appState.boardingLeg = "ret"; renderTabInicio(container); };
+      document.getElementById("btn-copy-my-pnr").onclick = () => copyText(me.pnr, `Localizador ${me.pnr} copiado!`);
+      document.getElementById("btn-open-airport").onclick = openAirportMode;
+
+      container.querySelectorAll(".ff-check").forEach(cb => {
+        cb.onchange = () => {
+          const id = cb.getAttribute("data-ff-id");
+          if (!localData.ffSteps[me.id]) localData.ffSteps[me.id] = {};
+          localData.ffSteps[me.id][id] = cb.checked;
+          saveLocalData();
+          renderTabInicio(container);
+        };
+      });
+
+      updateCountdown();
+    }
+
+    function openAirportMode() {
+      const me = getCurrentCousin();
+      const fl = sharedData.flights;
+      const isOut = appState.boardingLeg === "out";
+      document.getElementById("airport-content").innerHTML = `
+        <p class="text-sky-400 font-bold uppercase tracking-widest text-sm">${fl.airline} • ${isOut ? fl.outFlight : fl.retFlight}</p>
+        <h2 class="font-display font-black text-3xl">${me.name}</h2>
+        <div class="py-6 px-4 rounded-3xl bg-white/10 border border-white/20">
+          <p class="text-xs text-slate-400 uppercase tracking-widest">Código Localizador</p>
+          <p class="font-mono font-black text-5xl text-amber-400 tracking-widest mt-2">${me.pnr}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/10">
+            <p class="text-xs text-slate-400 uppercase">Assento</p>
+            <p class="font-display font-black text-3xl text-sunset mt-1">${isOut ? me.seatOut : me.seatRet}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10">
+            <p class="text-xs text-slate-400 uppercase">Horário</p>
+            <p class="font-display font-bold text-lg mt-2">${isOut ? fl.outTime : fl.retTime}</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300">${isOut ? fl.originCode + ' → ' + fl.destCode : fl.destCode + ' → ' + fl.originCode} • ${isOut ? fl.outGate : fl.retGate}</p>
+      `;
+      document.getElementById("modal-airport").classList.remove("hidden");
+    }
+
+    // --- ABA 2: VOOS & SEGURO ---
+    function renderTabVoos(container) {
+      const fl = sharedData.flights;
+      const ins = sharedData.insurance;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-display font-extrabold text-lg text-navy">Passagens dos 6 Primos</h2>
+            <p class="text-xs text-slate-500">${fl.airline} • ${fl.originCode} ⇄ ${fl.destCode}</p>
+          </div>
+
+          <!-- Resumo dos Voos -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-2.5 text-xs">
+            <div class="p-3 rounded-2xl bg-ice flex items-center justify-between">
+              <div><p class="text-[10px] font-bold uppercase text-ocean">Ida • ${fl.outDate} • ${fl.outFlight}</p><p class="font-bold text-navy mt-0.5">${fl.outTime}</p></div>
+              <span class="font-display font-extrabold text-navy">${fl.originCode} → ${fl.destCode}</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-ice flex items-center justify-between">
+              <div><p class="text-[10px] font-bold uppercase text-sunset">Volta • ${fl.retDate} • ${fl.retFlight}</p><p class="font-bold text-navy mt-0.5">${fl.retTime}</p></div>
+              <span class="font-display font-extrabold text-navy">${fl.destCode} → ${fl.originCode}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 px-1">🧳 <strong>Bagagem:</strong> ${fl.baggage}</p>
+          </div>
+
+          <!-- Lista dos 6 Primos -->
+          <div class="space-y-2.5">
+            ${sharedData.cousins.map(c => `
+              <div class="bg-white p-4 rounded-3xl border ${c.firstFlight ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200/80'} shadow-sm flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0" style="background:${c.avatarBg}">${c.initials}</div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-navy truncate">${c.name} ${c.firstFlight ? '<span class="text-[10px] text-sunset font-extrabold">⭐ 1º Voo</span>' : ''}</p>
+                    <p class="text-[11px] text-slate-500">Ida: <strong>${c.seatOut}</strong> • Volta: <strong>${c.seatRet}</strong></p>
+                  </div>
+                </div>
+                <button onclick="window._copy('${c.pnr}', 'Localizador de ${c.name} copiado!')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-ocean border border-sky-200 font-mono font-bold text-xs shrink-0">
+                  ${c.pnr} 📋
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Seguro Viagem -->
+          <div class="bg-navy text-white rounded-3xl p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase text-sky-300">🛡️ Seguro Viagem</p>
+                <h3 class="font-display font-bold text-base">${ins.provider}</h3>
+              </div>
+              <a href="tel:${ins.phone24h.replace(/\s+/g,'')}" class="px-3.5 py-2 rounded-xl bg-sunset text-white text-xs font-bold shadow">📞 Ligar 24h</a>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] text-slate-300 uppercase">Apólice</p>
+                <p class="font-mono font-bold text-xs">${ins.policy}</p>
+              </div>
+              <button onclick="window._copy('${ins.policy}', 'Apólice copiada!')" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">Copiar</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${ins.coverage}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ABA 3: EXPLORAR (PRAIAS, ATRAÇÕES & TRANSPORTE PÚBLICO) ---
+    function renderTabExplorar(container) {
+      const me = getCurrentCousin();
+      const regions = ["Todos", "Orla Norte", "Centro", "Arraial d'Ajuda", "Trancoso"];
+      const filtered = appState.exploreFilter === "Todos"
+        ? SPOTS_CATALOG
+        : SPOTS_CATALOG.filter(s => s.region === appState.exploreFilter);
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <h2 class="font-display font-extrabold text-lg text-navy">Explorar Porto Seguro 🌴</h2>
+            <p class="text-xs text-slate-500">12 praias e atrações com rotas de transporte público</p>
+          </div>
+
+          <!-- Guia Rápido de Transporte Público -->
+          <div class="bg-navy text-white rounded-3xl p-4 shadow-md space-y-2 text-xs">
+            <h3 class="font-display font-bold text-sm text-amber-300">🚌 Guia Rápido do Transporte Público</h3>
+            <p class="text-slate-200"><strong>• Orla Norte:</strong> Ônibus da Viação Brasileiro passam direto na Av. Beira Mar (Taperapuã, Mutá, Coroa Vermelha e Centro).</p>
+            <p class="text-slate-200"><strong>• Balsa → Arraial / Trancoso:</strong> Desça no Centro, atravesse a balsa a pé (~10 min). Do outro lado saem vans para Arraial e ônibus Águia Azul para Trancoso.</p>
+            <p class="text-sky-300 font-semibold">💡 Dica de ouro para 6 pessoas: À noite ou para praias distantes, dividir 2 Ubers (ou uma van local) costuma sair quase o mesmo preço da passagem!</p>
+          </div>
+
+          <!-- Filtros -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${regions.map(r => `
+              <button data-exp-filter="${r}" class="exp-filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${appState.exploreFilter === r ? 'bg-sunset text-white shadow' : 'bg-white text-slate-600 border border-slate-200'}">${r}</button>
+            `).join("")}
+          </div>
+
+          <!-- Lista de 12 Lugares -->
+          <div class="space-y-3">
+            ${filtered.map(spot => {
+              const voters = (sharedData.spotVotes && sharedData.spotVotes[spot.id]) || [];
+              const iVoted = voters.includes(me.id);
+              const voterNames = voters.map(id => getCousinName(id)).join(", ");
+              return `
+                <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="px-2 py-0.5 rounded-lg bg-sky-50 text-ocean text-[10px] font-bold uppercase">${spot.region} • ${spot.tag}</span>
+                      <h3 class="font-display font-extrabold text-sm text-navy mt-1">${spot.name}</h3>
+                    </div>
+                    <button data-vote-spot="${spot.id}" class="vote-spot-btn shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${iVoted ? 'bg-rose-500 text-white border-rose-500 shadow-sm' : 'bg-ice text-slate-600 border-slate-200'}">
+                      ${iVoted ? '❤️' : '🤍'} ${voters.length}
+                    </button>
+                  </div>
+
+                  <p class="text-xs text-slate-600 bg-ice p-3 rounded-2xl leading-relaxed">
+                    <strong>🚌 Como ir:</strong> ${spot.transit}
+                  </p>
+
+                  ${voters.length > 0 ? `<p class="text-[11px] text-rose-600 font-semibold">Querem ir: ${voterNames}</p>` : ''}
+
+                  <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <a href="${buildMapsRouteUrl(spot.query, 'transit')}" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-xl bg-navy text-white text-[11px] font-bold text-center">🚌 Ônibus</a>
+                    <a href="${buildMapsRouteUrl(spot.query, 'driving')}" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-xl bg-slate-100 text-navy text-[11px] font-bold text-center">🚗 Uber</a>
+                    <button data-sched-spot="${spot.id}" class="sched-spot-btn py-2 px-2 rounded-xl bg-sunset/10 text-sunset text-[11px] font-bold text-center">📅 Agendar</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll(".exp-filter-btn").forEach(btn => {
+        btn.onclick = () => {
+          appState.exploreFilter = btn.getAttribute("data-exp-filter");
+          renderTabExplorar(container);
+        };
+      });
+
+      container.querySelectorAll(".vote-spot-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const spotId = btn.getAttribute("data-vote-spot");
+          const currentVotes = { ...(sharedData.spotVotes || {}) };
+          const list = [...(currentVotes[spotId] || [])];
+          const idx = list.indexOf(me.id);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(me.id);
+          currentVotes[spotId] = list;
+          await persistSharedData({ spotVotes: currentVotes });
+        };
+      });
+
+      container.querySelectorAll(".sched-spot-btn").forEach(btn => {
+        btn.onclick = () => {
+          const spotId = btn.getAttribute("data-sched-spot");
+          const spot = SPOTS_CATALOG.find(s => s.id === spotId);
+          if (!spot) return;
+          appState.schedulingSpotId = spotId;
+          document.getElementById("sched-spot-name").textContent = spot.name;
+          document.getElementById("modal-schedule-spot").classList.remove("hidden");
+        };
+      });
+    }
+
+    // --- ABA 4: CASA & MALA (AIRBNB + ROTEIRO + MINHA MALA) ---
+    function renderTabCasa(container) {
+      const sub = appState.casaSubTab;
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+            <button data-casa-sub="airbnb" class="casa-sub-btn py-2 rounded-xl text-xs font-bold transition ${sub === 'airbnb' ? 'bg-navy text-white' : 'text-slate-500'}">🏡 Airbnb</button>
+            <button data-casa-sub="roteiro" class="casa-sub-btn py-2 rounded-xl text-xs font-bold transition ${sub === 'roteiro' ? 'bg-navy text-white' : 'text-slate-500'}">📅 Roteiro</button>
+            <button data-casa-sub="mala" class="casa-sub-btn py-2 rounded-xl text-xs font-bold transition ${sub === 'mala' ? 'bg-navy text-white' : 'text-slate-500'}">🎒 Minha Mala</button>
+          </div>
+          <div id="casa-sub-content"></div>
+        </div>
+      `;
+
+      container.querySelectorAll(".casa-sub-btn").forEach(btn => {
+        btn.onclick = () => {
+          appState.casaSubTab = btn.getAttribute("data-casa-sub");
+          renderTabCasa(container);
+        };
+      });
+
+      const subBox = document.getElementById("casa-sub-content");
+
+      if (sub === "airbnb") {
+        const ab = sharedData.airbnb;
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ab.address)}`;
+        subBox.innerHTML = `
+          <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-50 text-sunset text-[10px] font-bold uppercase">Nossa Hospedagem</span>
+              <h2 class="font-display font-extrabold text-lg text-navy mt-1.5">${ab.name}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${ab.address}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-ice"><p class="text-[10px] font-bold uppercase text-ocean">Check-in</p><p class="font-bold text-navy mt-0.5">${ab.checkIn}</p></div>
+              <div class="p-3 rounded-2xl bg-ice"><p class="text-[10px] font-bold uppercase text-sunset">Check-out</p><p class="font-bold text-navy mt-0.5">${ab.checkOut}</p></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-navy text-white flex items-center justify-between">
+              <div>
+                <p class="text-[10px] text-sky-300 font-bold uppercase">Wi-Fi: ${ab.wifiName}</p>
+                <p class="font-mono font-bold text-sm mt-0.5">${ab.wifiPass}</p>
+              </div>
+              <button onclick="window._copy('${ab.wifiPass}', 'Senha do Wi-Fi copiada!')" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">Copiar</button>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
+              <strong>Regras & Acesso:</strong> ${ab.notes}
+            </div>
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-2xl bg-ocean text-white font-display font-bold text-xs flex items-center justify-center gap-2 shadow-sm">📍 Abrir no Google Maps</a>
+          </div>
+        `;
+      }
+      else if (sub === "roteiro") {
+        const list = [...(sharedData.schedule || [])].sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time));
+        subBox.innerHTML = `
+          <div class="space-y-4">
+            <form id="form-add-sch" class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm space-y-2.5">
+              <p class="text-[11px] font-bold uppercase text-slate-500">+ Adicionar ao Roteiro (Sincronizado)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="in-sch-day" class="px-3 py-2 rounded-xl bg-ice border text-xs font-bold text-navy">
+                  <option value="01/02">01/02 (Seg)</option><option value="02/02">02/02 (Ter)</option>
+                  <option value="03/02">03/02 (Qua)</option><option value="04/02">04/02 (Qui)</option>
+                  <option value="05/02">05/02 (Sex)</option><option value="06/02">06/02 (Sáb)</option>
+                </select>
+                <input id="in-sch-time" type="time" value="10:00" required class="px-3 py-2 rounded-xl bg-ice border text-xs font-bold text-navy" />
+              </div>
+              <input id="in-sch-title" type="text" placeholder="Ex: Almoço na Cabana, Passeio de Escuna..." required class="w-full px-3 py-2 rounded-xl bg-ice border text-xs text-navy" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-navy text-white text-xs font-bold">Salvar no Roteiro</button>
+            </form>
+
+            <div class="space-y-2.5">
+              ${list.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-ice flex items-center justify-center text-lg shrink-0">${item.icon || '📌'}</div>
+                    <div>
+                      <span class="text-[10px] font-bold text-sunset uppercase">${item.day} • ${item.time}</span>
+                      <p class="font-bold text-xs text-navy mt-0.5">${item.title}</p>
+                      ${item.place ? `<a href="${buildMapsRouteUrl(item.place, 'transit')}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-sky-50 text-ocean text-[10px] font-bold">🚌 Rota de Ônibus</a>` : ''}
+                    </div>
+                  </div>
+                  <button data-del-sch="${item.id}" class="del-sch-btn text-slate-300 hover:text-rose-500 p-1 text-xs">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("form-add-sch").onsubmit = async (e) => {
+          e.preventDefault();
+          const day = document.getElementById("in-sch-day").value;
+          const time = document.getElementById("in-sch-time").value;
+          const title = document.getElementById("in-sch-title").value.trim();
+          if (!title) return;
+          const nextList = [...(sharedData.schedule || []), { id: "s" + Date.now(), day, time, title, place: "", icon: "📌" }];
+          await persistSharedData({ schedule: nextList });
+          showToast("Roteiro atualizado! 📅");
+        };
+
+        subBox.querySelectorAll(".del-sch-btn").forEach(btn => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-del-sch");
+            const nextList = (sharedData.schedule || []).filter(s => s.id !== id);
+            await persistSharedData({ schedule: nextList });
+            showToast("Item removido do roteiro");
+          };
+        });
+      }
+      else if (sub === "mala") {
+        const me = getCurrentCousin();
+        const items = getChecklistForCurrentCousin();
+        const done = items.filter(i => i.done).length;
+        const pct = Math.round((done / Math.max(1, items.length)) * 100);
+        const cats = [...new Set(items.map(i => i.cat))];
+
+        subBox.innerHTML = `
+          <div class="space-y-4">
+            <div class="bg-navy text-white rounded-3xl p-4 shadow-md space-y-2">
+              <div class="flex items-center justify-between">
+                <div><h3 class="font-display font-bold text-sm">Mala de ${me.name} 🎒</h3><p class="text-[11px] text-sky-300">${done} de ${items.length} prontos (salvo só no seu celular)</p></div>
+                <span class="font-display font-black text-2xl text-sunset">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden"><div class="h-full bg-sunset transition-all" style="width:${pct}%"></div></div>
+            </div>
+
+            <form id="form-add-chk" class="flex gap-2">
+              <input id="in-chk-text" type="text" placeholder="Adicionar item pessoal..." required class="flex-1 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs text-navy" />
+              <button type="submit" class="px-4 py-2.5 rounded-2xl bg-sunset text-white font-bold text-xs">+</button>
+            </form>
+
+            ${cats.map(cat => `
+              <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-1.5">
+                <h4 class="font-display font-bold text-[11px] uppercase tracking-wider text-ocean">${cat}</h4>
+                <div class="divide-y divide-slate-100">
+                  ${items.filter(i => i.cat === cat).map(i => `
+                    <label class="py-2 flex items-center gap-3 cursor-pointer">
+                      <input type="checkbox" data-chk-id="${i.id}" class="chk-box w-4 h-4 accent-sunset" ${i.done ? 'checked' : ''} />
+                      <span class="text-xs flex-1 ${i.done ? 'line-through text-slate-400' : 'text-navy font-medium'}">${i.text}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        subBox.querySelectorAll(".chk-box").forEach(cb => {
+          cb.onchange = () => {
+            const id = cb.getAttribute("data-chk-id");
+            if (!localData.checklists[me.id]) localData.checklists[me.id] = {};
+            localData.checklists[me.id][id] = cb.checked;
+            saveLocalData();
+            renderTabCasa(container);
+          };
+        });
+
+        document.getElementById("form-add-chk").onsubmit = (e) => {
+          e.preventDefault();
+          const text = document.getElementById("in-chk-text").value.trim();
+          if (!text) return;
+          if (!localData.customChecklistItems[me.id]) localData.customChecklistItems[me.id] = [];
+          localData.customChecklistItems[me.id].push({ id: "ck" + Date.now(), cat: "Meus Itens Extras", text });
+          saveLocalData();
+          renderTabCasa(container);
+          showToast("Item adicionado à sua mala!");
+        };
+      }
+    }
+
+    // --- ABA 5: GASTOS (ALIMENTAÇÃO & PIX) ---
+    function calculateSettlements() {
+      const balances = {};
+      sharedData.cousins.forEach(c => balances[c.id] = 0);
+
+      (sharedData.expenses || []).forEach(exp => {
+        const amt = Number(exp.amount || 0);
+        const parts = (exp.participants && exp.participants.length > 0) ? exp.participants : sharedData.cousins.map(c => c.id);
+        const share = amt / parts.length;
+        if (balances[exp.paidBy] !== undefined) balances[exp.paidBy] += amt;
+        parts.forEach(pid => { if (balances[pid] !== undefined) balances[pid] -= share; });
+      });
+
+      const debtors = [];
+      const creditors = [];
+      Object.entries(balances).forEach(([id, bal]) => {
+        if (bal < -0.01) debtors.push({ id, amount: -bal });
+        else if (bal > 0.01) creditors.push({ id, amount: bal });
+      });
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const settlements = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        settlements.push({ key: `${debtors[i].id}_${creditors[j].id}`, from: debtors[i].id, to: creditors[j].id, amount: pay });
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount < 0.01) i++;
+        if (creditors[j].amount < 0.01) j++;
+      }
+      return { balances, settlements };
+    }
+
+    function renderTabGastos(container) {
+      const me = getCurrentCousin();
+      const expenses = sharedData.expenses || [];
+      const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const avg = total / Math.max(1, sharedData.cousins.length);
+      const { balances, settlements } = calculateSettlements();
+      const myBal = balances[me.id] || 0;
+      const paidMap = sharedData.paidSettlements || {};
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Resumo -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-navy text-white p-3.5 rounded-2xl"><p class="text-[10px] text-sky-300 font-bold uppercase">Total</p><p class="font-display font-extrabold text-sm mt-1">${formatBRL(total)}</p></div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80"><p class="text-[10px] text-slate-400 font-bold uppercase">Média / Primo</p><p class="font-display font-extrabold text-sm text-navy mt-1">${formatBRL(avg)}</p></div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80"><p class="text-[10px] text-slate-400 font-bold uppercase">Seu Saldo</p><p class="font-display font-extrabold text-sm mt-1 ${myBal >= 0 ? 'text-emerald-600' : 'text-sunset'}">${myBal >= 0 ? '+' : ''}${formatBRL(myBal)}</p></div>
+          </div>
+
+          <!-- Acerto de Contas + PIX -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-display font-bold text-sm text-navy">💸 Acerto de Contas (Mínimo de PIX)</h3>
+            ${settlements.length === 0 ? `<p class="text-xs text-slate-500">Tudo zerado entre os primos! 🎉</p>` : settlements.map(s => {
+              const receiver = sharedData.cousins.find(c => c.id === s.to);
+              const isPaid = !!paidMap[s.key];
+              return `
+                <div class="p-3 rounded-2xl ${isPaid ? 'bg-emerald-50 border border-emerald-200' : 'bg-ice'} space-y-2 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span><strong class="text-sunset">${getCousinName(s.from)}</strong> → <strong class="text-emerald-700">${getCousinName(s.to)}</strong></span>
+                    <span class="font-display font-extrabold text-navy ${isPaid ? 'line-through opacity-60' : ''}">${formatBRL(s.amount)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="window._copy('${receiver?.pix || ''}', 'Chave PIX de ${receiver?.name} copiada!')" class="flex-1 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-navy">📋 Copiar PIX</button>
+                    <button data-toggle-paid="${s.key}" class="toggle-paid-btn flex-1 py-1.5 rounded-xl text-[11px] font-bold ${isPaid ? 'bg-emerald-600 text-white' : 'bg-navy text-white'}">${isPaid ? '✅ Pago' : 'Marcar Pago'}</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Novo Gasto -->
+          <form id="form-add-exp" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+            <h3 class="font-display font-bold text-sm text-navy">+ Lançar Gasto (Ao Vivo)</h3>
+            <input id="in-exp-desc" type="text" placeholder="Ex: Pizzaria, Mercado, Água de coco..." required class="w-full px-3.5 py-2.5 rounded-xl bg-ice border text-xs text-navy" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="in-exp-cat" class="px-3 py-2.5 rounded-xl bg-ice border text-xs font-bold text-navy">
+                <option value="Mercado">🛒 Mercado</option>
+                <option value="Restaurante">🍽️ Restaurante</option>
+                <option value="Praia/Lanches">🥥 Praia/Lanches</option>
+                <option value="Transporte">🚕 Transporte</option>
+              </select>
+              <input id="in-exp-amt" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required class="px-3.5 py-2.5 rounded-xl bg-ice border text-xs font-bold text-navy" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Quem pagou?</label>
+              <select id="in-exp-paidby" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-ice border text-xs font-bold text-navy">
+                ${sharedData.cousins.map(c => `<option value="${c.id}" ${c.id === me.id ? 'selected' : ''}>${c.name}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500 block mb-1.5">Dividir entre:</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${sharedData.cousins.map(c => `
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice border text-xs font-medium cursor-pointer">
+                    <input type="checkbox" class="exp-part accent-sunset" value="${c.id}" checked />
+                    <span>${c.name}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-sunset text-white font-display font-bold text-xs shadow-md">Salvar Gasto ☁️</button>
+          </form>
+
+          <!-- Histórico -->
+          <div class="space-y-2.5">
+            <h3 class="font-display font-bold text-sm text-navy">Histórico (${expenses.length})</h3>
+            ${expenses.map(e => `
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold text-ocean uppercase">${e.cat} • Pago por ${getCousinName(e.paidBy)}</span>
+                  <p class="font-bold text-xs text-navy mt-0.5">${e.desc}</p>
+                  <p class="text-[10px] text-slate-400">Dividido por ${(e.participants || []).length || 6} primos</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-extrabold text-sm text-navy">${formatBRL(e.amount)}</span>
+                  <button data-del-exp="${e.id}" class="del-exp-btn text-slate-300 hover:text-rose-500 p-1 text-xs">✕</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll(".toggle-paid-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const key = btn.getAttribute("data-toggle-paid");
+          const nextPaid = { ...(sharedData.paidSettlements || {}) };
+          nextPaid[key] = !nextPaid[key];
+          await persistSharedData({ paidSettlements: nextPaid });
+          showToast(nextPaid[key] ? "Acerto marcado como pago! ✅" : "Marcação removida");
+        };
+      });
+
+      document.getElementById("form-add-exp").onsubmit = async (ev) => {
+        ev.preventDefault();
+        const desc = document.getElementById("in-exp-desc").value.trim();
+        const cat = document.getElementById("in-exp-cat").value;
+        const amount = parseFloat(document.getElementById("in-exp-amt").value);
+        const paidBy = document.getElementById("in-exp-paidby").value;
+        const participants = Array.from(document.querySelectorAll(".exp-part:checked")).map(el => el.value);
+        if (!desc || !amount || participants.length === 0) return;
+        const nextExp = [{ id: "e" + Date.now(), desc, cat, amount, paidBy, participants, date: new Date().toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit" }) }, ...(sharedData.expenses || [])];
+        await persistSharedData({ expenses: nextExp });
+        showToast("Gasto salvo na nuvem! 💸");
+      };
+
+      container.querySelectorAll(".del-exp-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.getAttribute("data-del-exp");
+          const nextExp = (sharedData.expenses || []).filter(e => e.id !== id);
+          await persistSharedData({ expenses: nextExp });
+          showToast("Gasto removido");
+        };
+      });
+    }
+
+    // ==================== 11. MODAL SOS OFFLINE ====================
+    function openSosModal() {
+      const ins = sharedData.insurance;
+      const ab = sharedData.airbnb;
+      document.getElementById("sos-body").innerHTML = `
+        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+          <p class="text-[11px] font-bold uppercase text-rose-700">Seguro Viagem 24h • ${ins.provider}</p>
+          <p class="font-mono font-bold text-sm text-navy">Apólice: ${ins.policy}</p>
+          <a href="tel:${ins.phone24h.replace(/\s+/g,'')}" class="block w-full py-3 rounded-xl bg-rose-600 text-white font-display font-bold text-center text-sm">📞 Ligar ${ins.phone24h}</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <a href="tel:192" class="p-3 rounded-2xl bg-ice border border-slate-200"><p class="font-display font-black text-xl text-rose-600">192</p><p class="text-[10px] font-bold text-slate-600">SAMU</p></a>
+          <a href="tel:190" class="p-3 rounded-2xl bg-ice border border-slate-200"><p class="font-display font-black text-xl text-navy">190</p><p class="text-[10px] font-bold text-slate-600">Polícia</p></a>
+          <a href="tel:193" class="p-3 rounded-2xl bg-ice border border-slate-200"><p class="font-display font-black text-xl text-sunset">193</p><p class="text-[10px] font-bold text-slate-600">Bombeiros</p></a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-navy text-white space-y-1.5">
+          <p class="text-[10px] font-bold uppercase text-sky-300">Endereço do Airbnb (Mostre ao motorista)</p>
+          <p class="font-display font-extrabold text-base leading-snug">${ab.name}</p>
+          <p class="text-sm text-slate-200">${ab.address}</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-ice border border-slate-200 text-xs">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Contato de Emergência / Anfitrião</p>
+          <p class="font-bold text-navy mt-0.5">${ab.emergencyContact || 'Não informado'}</p>
+        </div>
+      `;
+      document.getElementById("modal-sos").classList.remove("hidden");
+    }
+
+    // ==================== 12. PAINEL DO ORGANIZADOR (3 SUB-ABAS) ====================
+    let orgDraft = null;
+
+    function openOrganizerModal() {
+      orgDraft = JSON.parse(JSON.stringify(sharedData));
+      appState.orgTab = "primos";
+      document.getElementById("modal-organizer").classList.remove("hidden");
+      renderOrganizerBody();
+    }
+
+    function renderOrganizerBody() {
+      document.querySelectorAll(".org-tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-org-tab") === appState.orgTab;
+        btn.className = `org-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-navy text-white' : 'bg-slate-100 text-slate-600'}`;
+      });
+
+      const body = document.getElementById("org-body");
+
+      if (appState.orgTab === "primos") {
+        body.innerHTML = orgDraft.cousins.map((c, idx) => `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <input data-ci="${idx}" data-ck="name" value="${c.name}" placeholder="Nome" class="org-c-in flex-1 px-3 py-1.5 rounded-xl bg-ice border font-bold text-navy" />
+              <label class="flex items-center gap-1 font-bold text-sunset cursor-pointer">
+                <input data-ci="${idx}" type="checkbox" class="org-c-ff accent-sunset" ${c.firstFlight ? 'checked' : ''} /> 1º Voo ⭐
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <input data-ci="${idx}" data-ck="pnr" value="${c.pnr}" placeholder="Localizador" class="org-c-in px-2.5 py-1.5 rounded-lg bg-ice border font-mono" />
+              <input data-ci="${idx}" data-ck="seatOut" value="${c.seatOut}" placeholder="Ass. Ida" class="org-c-in px-2.5 py-1.5 rounded-lg bg-ice border" />
+              <input data-ci="${idx}" data-ck="seatRet" value="${c.seatRet}" placeholder="Ass. Volta" class="org-c-in px-2.5 py-1.5 rounded-lg bg-ice border" />
+            </div>
+            <input data-ci="${idx}" data-ck="pix" value="${c.pix || ''}" placeholder="Chave PIX" class="org-c-in w-full px-2.5 py-1.5 rounded-lg bg-ice border" />
+          </div>
+        `).join("");
+
+        body.querySelectorAll(".org-c-in").forEach(el => {
+          el.oninput = () => {
+            const i = el.getAttribute("data-ci");
+            const k = el.getAttribute("data-ck");
+            orgDraft.cousins[i][k] = el.value;
+            if (k === "name") orgDraft.cousins[i].initials = (el.value.trim().slice(0,2) || "PR").toUpperCase();
+          };
+        });
+        body.querySelectorAll(".org-c-ff").forEach(el => {
+          el.onchange = () => { orgDraft.cousins[el.getAttribute("data-ci")].firstFlight = el.checked; };
+        });
+      }
+      else if (appState.orgTab === "voos") {
+        const fl = orgDraft.flights;
+        const ins = orgDraft.insurance;
+        body.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+            <p class="font-display font-bold text-navy">✈️ Voos</p>
+            <input id="of-air" value="${fl.airline}" placeholder="Companhia Aérea" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="of-oc" value="${fl.originCode}" placeholder="Origem (CNF)" class="px-3 py-2 rounded-xl bg-ice border" />
+              <input id="of-dc" value="${fl.destCode}" placeholder="Destino (BPS)" class="px-3 py-2 rounded-xl bg-ice border" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="of-of" value="${fl.outFlight}" placeholder="Voo Ida" class="px-3 py-2 rounded-xl bg-ice border" />
+              <input id="of-ot" value="${fl.outTime}" placeholder="Horário Ida" class="px-3 py-2 rounded-xl bg-ice border" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="of-rf" value="${fl.retFlight}" placeholder="Voo Volta" class="px-3 py-2 rounded-xl bg-ice border" />
+              <input id="of-rt" value="${fl.retTime}" placeholder="Horário Volta" class="px-3 py-2 rounded-xl bg-ice border" />
+            </div>
+            <input id="of-bag" value="${fl.baggage}" placeholder="Franquia de Bagagem" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+            <p class="font-display font-bold text-navy">🛡️ Seguro Viagem</p>
+            <input id="oi-prov" value="${ins.provider}" placeholder="Seguradora" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+            <input id="oi-pol" value="${ins.policy}" placeholder="Nº Apólice" class="w-full px-3 py-2 rounded-xl bg-ice border font-mono" />
+            <input id="oi-ph" value="${ins.phone24h}" placeholder="Telefone 24h" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+          </div>
+        `;
+        document.getElementById("of-air").oninput = e => orgDraft.flights.airline = e.target.value;
+        document.getElementById("of-oc").oninput = e => orgDraft.flights.originCode = e.target.value;
+        document.getElementById("of-dc").oninput = e => orgDraft.flights.destCode = e.target.value;
+        document.getElementById("of-of").oninput = e => orgDraft.flights.outFlight = e.target.value;
+        document.getElementById("of-ot").oninput = e => orgDraft.flights.outTime = e.target.value;
+        document.getElementById("of-rf").oninput = e => orgDraft.flights.retFlight = e.target.value;
+        document.getElementById("of-rt").oninput = e => orgDraft.flights.retTime = e.target.value;
+        document.getElementById("of-bag").oninput = e => orgDraft.flights.baggage = e.target.value;
+        document.getElementById("oi-prov").oninput = e => orgDraft.insurance.provider = e.target.value;
+        document.getElementById("oi-pol").oninput = e => orgDraft.insurance.policy = e.target.value;
+        document.getElementById("oi-ph").oninput = e => orgDraft.insurance.phone24h = e.target.value;
+      }
+      else if (appState.orgTab === "airbnb") {
+        const ab = orgDraft.airbnb;
+        body.innerHTML = `
+          ${firebasePermissionError ? `
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 space-y-1">
+              <p class="font-bold">⚠️ Permissão do Firestore pendente</p>
+              <p>No Firebase Console → Firestore Database → Regras, deixe em <strong>modo de teste</strong> (<code>allow read, write: if true;</code>) para sincronizar os 6 celulares ao vivo.</p>
+            </div>
+          ` : `
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">
+              ☁️ Firebase conectado ao projeto: <strong>ferias-dos-primos</strong>
+            </div>
+          `}
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+            <p class="font-display font-bold text-navy">🏡 Airbnb</p>
+            <input id="oa-name" value="${ab.name}" placeholder="Nome da Casa" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+            <input id="oa-addr" value="${ab.address}" placeholder="Endereço completo" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="oa-wn" value="${ab.wifiName}" placeholder="Nome Wi-Fi" class="px-3 py-2 rounded-xl bg-ice border" />
+              <input id="oa-wp" value="${ab.wifiPass}" placeholder="Senha Wi-Fi" class="px-3 py-2 rounded-xl bg-ice border font-mono" />
+            </div>
+            <input id="oa-notes" value="${ab.notes}" placeholder="Regras / Fechadura" class="w-full px-3 py-2 rounded-xl bg-ice border" />
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+            <p class="font-display font-bold text-navy">🔐 Segurança (PINs de 6 dígitos)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] font-bold text-slate-400">PIN Família</label><input id="op-fam" maxlength="6" value="${orgDraft.pins.family}" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-ice border font-mono font-bold" /></div>
+              <div><label class="text-[10px] font-bold text-slate-400">PIN Organizador</label><input id="op-org" maxlength="6" value="${orgDraft.pins.organizer}" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-ice border font-mono font-bold" /></div>
+            </div>
+            <button id="btn-reset-cs" type="button" class="w-full py-2 rounded-xl bg-slate-100 text-navy font-bold">🔄 Resetar Cutscene neste aparelho</button>
+          </div>
+        `;
+        document.getElementById("oa-name").oninput = e => orgDraft.airbnb.name = e.target.value;
+        document.getElementById("oa-addr").oninput = e => orgDraft.airbnb.address = e.target.value;
+        document.getElementById("oa-wn").oninput = e => orgDraft.airbnb.wifiName = e.target.value;
+        document.getElementById("oa-wp").oninput = e => orgDraft.airbnb.wifiPass = e.target.value;
+        document.getElementById("oa-notes").oninput = e => orgDraft.airbnb.notes = e.target.value;
+        document.getElementById("op-fam").oninput = e => orgDraft.pins.family = e.target.value.replace(/\D/g, "").slice(0, 6);
+        document.getElementById("op-org").oninput = e => orgDraft.pins.organizer = e.target.value.replace(/\D/g, "").slice(0, 6);
+        document.getElementById("btn-reset-cs").onclick = () => {
+          localData.seenCutscene = {};
+          saveLocalData();
+          showToast("Cutscene resetada neste aparelho! 🎄");
+        };
+      }
+    }
+
+    // ==================== 13. CONTAGEM REGRESSIVA & EVENTOS ====================
+    function updateCountdown() {
+      const target = new Date("2027-02-01T08:40:00-03:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      if (document.getElementById("cd-days")) document.getElementById("cd-days").textContent = d;
+      if (document.getElementById("cd-hrs")) document.getElementById("cd-hrs").textContent = String(h).padStart(2, "0");
+      if (document.getElementById("cd-min")) document.getElementById("cd-min").textContent = String(m).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 30000);
+
+    window._copy = copyText;
+    window._goTab = (tab, sub) => {
+      appState.activeTab = tab;
+      if (sub && tab === "casa") appState.casaSubTab = sub;
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => window._goTab(btn.getAttribute("data-tab"));
+    });
+
+    // Teclado PIN (toque + físico)
+    document.querySelectorAll(".pin-key").forEach(btn => {
+      btn.onclick = () => handlePinDigit(btn.getAttribute("data-key"));
+    });
+    document.getElementById("btn-pin-del").onclick = () => {
+      appState.pinBuffer = appState.pinBuffer.slice(0, -1);
+      updatePinDots();
+    };
+    document.getElementById("btn-pin-back").onclick = () => {
+      document.getElementById("screen-pin").classList.add("hidden");
+    };
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("screen-pin").classList.contains("hidden")) return;
+      if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
+      else if (e.key === "Backspace") { appState.pinBuffer = appState.pinBuffer.slice(0, -1); updatePinDots(); }
+    });
+
+    // Botões Top Bar e Modais
+    document.getElementById("btn-skip-cs").onclick = finishCutscene;
+    document.getElementById("btn-top-surprise").onclick = () => startCutscene(1);
+    document.getElementById("btn-top-sos").onclick = openSosModal;
+    document.getElementById("btn-top-org").onclick = () => openPinScreen("organizer");
+    document.getElementById("btn-top-lock").onclick = () => {
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("screen-identify").classList.remove("hidden");
+      renderIdentifyScreen();
+    };
+
+    document.getElementById("btn-close-airport").onclick = () => document.getElementById("modal-airport").classList.add("hidden");
+    document.getElementById("btn-close-sos").onclick = () => document.getElementById("modal-sos").classList.add("hidden");
+    document.getElementById("btn-close-sched-spot").onclick = () => document.getElementById("modal-schedule-spot").classList.add("hidden");
+
+    document.getElementById("btn-confirm-sched-spot").onclick = async () => {
+      const spot = SPOTS_CATALOG.find(s => s.id === appState.schedulingSpotId);
+      if (!spot) return;
+      const day = document.getElementById("sched-spot-day").value;
+      const time = document.getElementById("sched-spot-time").value;
+      const nextList = [...(sharedData.schedule || []), { id: "s" + Date.now(), day, time, title: spot.name, place: spot.query, icon: "🌴" }];
+      await persistSharedData({ schedule: nextList });
+      document.getElementById("modal-schedule-spot").classList.add("hidden");
+      showToast(`${spot.name} agendado para ${day}! 📅`);
+    };
+
+    document.querySelectorAll(".org-tab-btn").forEach(btn => {
+      btn.onclick = () => { appState.orgTab = btn.getAttribute("data-org-tab"); renderOrganizerBody(); };
+    });
+    document.getElementById("btn-close-org").onclick = () => document.getElementById("modal-organizer").classList.add("hidden");
+    document.getElementById("btn-cancel-org").onclick = () => document.getElementById("modal-organizer").classList.add("hidden");
+    document.getElementById("btn-save-org").onclick = async () => {
+      await persistSharedData(orgDraft);
+      document.getElementById("modal-organizer").classList.add("hidden");
+      showToast("Alterações salvas no Firebase! ☁️");
+    };
+
+    // ==================== 14. INICIALIZAÇÃO ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initIdentifyStars();
+      renderIdentifyScreen();
+      initFirebaseRealtime();
+    });
+  </script>
+</body>
+</html>
